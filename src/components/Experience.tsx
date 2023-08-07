@@ -43,10 +43,6 @@ export function Experience() {
                   {entry.dates}
                 </span>
               </div>
-              <p className="text-sm text-muted">
-                {entry.role}
-                {entry.location ? ` · ${entry.location}` : ""}
-              </p>
 
               {entry.standalone && (
                 <div className="mt-4">
