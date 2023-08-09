@@ -28,8 +28,7 @@ export function Experience() {
           {experience.map((entry) => (
             <div
               key={entry.company}
-              className="relative border-l border-border pl-8"
-            >
+              className="relative border-l border-border pl-8">
               <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-accent bg-background" />
 
               <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
@@ -37,7 +36,6 @@ export function Experience() {
                   <h3 className="text-lg font-medium text-foreground">
                     {entry.company}
                   </h3>
-                  <Lightbox title={entry.company} image={entry.image} />
                 </div>
                 <span className="font-mono text-xs text-muted">
                   {entry.dates}
