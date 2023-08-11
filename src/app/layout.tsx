@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: "Alex Rosano — Staff Software Engineer",
   description:
     "Staff Software Engineer & AI Platform / Distributed Systems Architect. 18+ years architecting large-scale production systems serving millions of users.",
+  robots: "noindex",
 };
 
 export default function RootLayout({
