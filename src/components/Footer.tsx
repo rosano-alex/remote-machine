@@ -19,7 +19,7 @@ export function Footer() {
           Contact
         </h2>
         <p className="mx-auto mt-4 max-w-lg text-2xl font-medium text-balance text-foreground sm:text-3xl">
-          Always open to a conversation about hard problems worth solving.
+          Always happy to talk about difficult problems and elegant solutions.
         </p>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">

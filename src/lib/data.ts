@@ -154,10 +154,10 @@ export const experience: ExperienceEntry[] = [
         ],
       },
       {
-        team: "TNT Drama",
+        team: "Estadio TNT Sports",
         role: "Staff Software Engineer",
         bullets: [
-          "Led architecture for the React Native mobile app (iOS / Android).",
+          "Architected multi-platform system supporting eight platforms(Samsung TV, LG TV, Fire TV, Xbox, Desktop, Android, iOS, Apple TV)",
           "Established engineering standards, review practices, and delivery processes across teams.",
           "Mentored and led frontend and backend teams through the project lifecycle.",
         ],

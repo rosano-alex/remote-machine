@@ -1,5 +1,5 @@
 import { experience } from "@/lib/data";
-import { Lightbox } from "@/components/Lightbox";
+// import { Lightbox } from "@/components/Lightbox";
 
 function TechPills({ tech }: { tech: string[] }) {
   return (
@@ -37,7 +37,7 @@ export function Experience() {
                   <h3 className="text-lg font-medium text-foreground">
                     {entry.company}
                   </h3>
-                  <Lightbox title={entry.company} image={entry.image} />
+                  {/* <Lightbox title={entry.company} image={entry.image} /> */}
                 </div>
                 <span className="font-mono text-xs text-muted">
                   {entry.dates}
@@ -75,7 +75,7 @@ export function Experience() {
                           <h4 className="text-sm font-medium text-foreground">
                             {sub.team}
                           </h4>
-                          <Lightbox title={sub.team} image={sub.image} />
+                          {/* <Lightbox title={sub.team} image={sub.image} /> */}
                         </div>
                         <span className="text-xs text-muted">{sub.role}</span>
                       </div>

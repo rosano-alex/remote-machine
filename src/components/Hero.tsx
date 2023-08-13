@@ -11,15 +11,9 @@ export function Hero() {
       <div className="bg-grid pointer-events-none absolute inset-0 -z-10" />
       <div className="mx-auto flex max-w-5xl flex-col-reverse items-center gap-12 px-6 pb-24 pt-16 md:flex-row md:items-center md:justify-between md:pt-28">
         <div>
-          <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-            </span>
-            {profile.location}
-          </div>
 
-          <h1 className="animate-fade-up mt-6" style={{ animationDelay: "60ms" }}>
+
+          <h1 className="animate-fade-up mt-6" style={{ animationDelay: "90ms" }}>
             <Image
               src={nameImg}
               alt={profile.name}
@@ -30,7 +24,7 @@ export function Hero() {
 
           <p
             className="animate-fade-up mt-4 max-w-2xl text-lg text-muted sm:text-xl"
-            style={{ animationDelay: "120ms" }}
+            style={{ animationDelay: "170ms" }}
           >
             <span className="text-foreground">{profile.role}</span> &middot;{" "}
             {profile.subrole}
@@ -38,26 +32,26 @@ export function Hero() {
 
           <p
             className="animate-fade-up mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted"
-            style={{ animationDelay: "280ms" }}
+            style={{ animationDelay: "380ms" }}
           >
             {profile.summary1}
           </p>
           <p
             className="animate-fade-up mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted"
-            style={{ animationDelay: "390ms" }}
+            style={{ animationDelay: "490ms" }}
           >
             {profile.summary2}
           </p>
           <p
             className="animate-fade-up mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted"
-            style={{ animationDelay: "460ms" }}
+            style={{ animationDelay: "660ms" }}
           >
             {profile.summary3}
           </p>
 
           <div
             className="animate-fade-up mt-9 flex flex-wrap items-center gap-3"
-            style={{ animationDelay: "540ms" }}
+            style={{ animationDelay: "740ms" }}
           >
             <a
               href={`mailto:${profile.email}`}
@@ -86,7 +80,7 @@ export function Hero() {
 
         <div
           className="animate-fade-up relative shrink-0"
-          style={{ animationDelay: "80ms" }}
+          style={{ animationDelay: "180ms" }}
         >
           <div className="absolute inset-0 -z-10 scale-110 rounded-full bg-accent/25 blur-3xl" />
           <Image

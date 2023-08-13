@@ -4,10 +4,8 @@ export function Apps() {
   return (
     <section id="apps" className="border-b border-border">
       <div className="mx-auto max-w-5xl px-6 py-20">
-        <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
-          Apps in Stores
-        </h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+
+        [] <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {apps.map((app) => (
             <div
               key={app.name}
