@@ -5,7 +5,7 @@ export function Pillars() {
     <section className="border-b border-border">
       <div className="mx-auto max-w-5xl px-6 py-16">
         <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
-          Engineering Pillars
+          Engineering Tenets
         </h2>
         <div className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3">
           {pillars.map((pillar) => (

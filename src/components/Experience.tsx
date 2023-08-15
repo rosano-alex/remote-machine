@@ -39,9 +39,6 @@ export function Experience() {
                   </h3>
                   {/* <Lightbox title={entry.company} image={entry.image} /> */}
                 </div>
-                <span className="font-mono text-xs text-muted">
-                  {entry.dates}
-                </span>
               </div>
 
               {entry.standalone && (

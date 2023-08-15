@@ -24,7 +24,7 @@ export function Hero() {
 
           <p
             className="animate-fade-up mt-4 max-w-2xl text-lg text-muted sm:text-xl"
-            style={{ animationDelay: "170ms" }}
+            style={{ animationDelay: "270ms" }}
           >
             <span className="text-foreground">{profile.role}</span> &middot;{" "}
             {profile.subrole}
@@ -32,26 +32,26 @@ export function Hero() {
 
           <p
             className="animate-fade-up mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted"
-            style={{ animationDelay: "380ms" }}
+            style={{ animationDelay: "494ms" }}
           >
             {profile.summary1}
           </p>
           <p
             className="animate-fade-up mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted"
-            style={{ animationDelay: "490ms" }}
+            style={{ animationDelay: "690ms" }}
           >
             {profile.summary2}
           </p>
           <p
             className="animate-fade-up mt-6 max-w-2xl text-balance text-base leading-relaxed text-muted"
-            style={{ animationDelay: "660ms" }}
+            style={{ animationDelay: "860ms" }}
           >
             {profile.summary3}
           </p>
 
           <div
             className="animate-fade-up mt-9 flex flex-wrap items-center gap-3"
-            style={{ animationDelay: "740ms" }}
+            style={{ animationDelay: "  440ms", }}
           >
             <a
               href={`mailto:${profile.email}`}
