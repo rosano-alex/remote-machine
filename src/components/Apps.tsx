@@ -1,15 +1,20 @@
 import { apps } from "@/lib/data";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion";
 
 export function Apps() {
   return (
     <section id="apps" className="border-b border-border">
       <div className="mx-auto max-w-5xl px-6 py-20">
-
-        [] <div className="mt-8 grid gap-4 sm:grid-cols-3">
+        <Reveal>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
+            Apps in Stores
+          </h2>
+        </Reveal>
+        <StaggerGroup className="mt-8 grid gap-4 sm:grid-cols-3">
           {apps.map((app) => (
-            <div
+            <StaggerItem
               key={app.name}
-              className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-accent/60"
+              className="rounded-2xl border border-border bg-surface p-5 transition-all hover:-translate-y-1 hover:border-accent/60"
             >
               <h3 className="text-base font-medium text-foreground">
                 {app.name}
@@ -27,9 +32,9 @@ export function Apps() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

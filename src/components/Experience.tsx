@@ -1,5 +1,6 @@
 import { experience } from "@/lib/data";
-// import { Lightbox } from "@/components/Lightbox";
+import { Lightbox } from "@/components/Lightbox";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion";
 
 function TechPills({ tech }: { tech: string[] }) {
   return (
@@ -20,13 +21,15 @@ export function Experience() {
   return (
     <section id="experience" className="border-b border-border">
       <div className="mx-auto max-w-5xl px-6 py-20">
-        <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
-          Experience
-        </h2>
+        <Reveal>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
+            Experience
+          </h2>
+        </Reveal>
 
         <div className="mt-8 space-y-16">
           {experience.map((entry) => (
-            <div
+            <Reveal
               key={entry.company}
               className="relative border-l border-border pl-8"
             >
@@ -61,11 +64,11 @@ export function Experience() {
               )}
 
               {entry.subRoles && (
-                <div className="mt-6 space-y-8">
+                <StaggerGroup className="mt-6 space-y-8">
                   {entry.subRoles.map((sub) => (
-                    <div
+                    <StaggerItem
                       key={sub.team}
-                      className="rounded-2xl border border-border bg-surface p-5"
+                      className="rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-accent/40"
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2">
@@ -88,11 +91,11 @@ export function Experience() {
                         ))}
                       </ul>
                       <TechPills tech={sub.tech} />
-                    </div>
+                    </StaggerItem>
                   ))}
-                </div>
+                </StaggerGroup>
               )}
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

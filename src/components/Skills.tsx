@@ -1,15 +1,18 @@
 import { skillGroups } from "@/lib/data";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion";
 
 export function Skills() {
   return (
     <section id="skills" className="border-b border-border">
       <div className="mx-auto max-w-5xl px-6 py-20">
-        <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
-          Skills
-        </h2>
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+        <Reveal>
+          <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
+            Skills
+          </h2>
+        </Reveal>
+        <StaggerGroup className="mt-8 grid gap-6 sm:grid-cols-3">
           {skillGroups.map((group) => (
-            <div key={group.label}>
+            <StaggerItem key={group.label}>
               <h3 className="text-sm font-medium text-foreground">
                 {group.label}
               </h3>
@@ -23,9 +26,9 @@ export function Skills() {
                   </li>
                 ))}
               </ul>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

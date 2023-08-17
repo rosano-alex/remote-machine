@@ -5,11 +5,46 @@ export const profile = {
   email: "alex.rosano@gmail.com",
   location: "Chickamauga, GA",
   github: "https://github.com/rosano-alex",
+  linkedin: "https://linkedin.com/in/alex-rosano/",
   resumeHref: "/alex-rosano-resume.pdf",
+  // Handled by public/contact.php (served at /contact.php). Requires the production
+  // host to execute PHP for that path and have a working mail() / MTA setup.
+  formEndpoint: "/contact.php",
+  availability: "Open to select staff-level consulting and advisory engagements.",
   summary1: "I've been building software since I was a kid. At Warner Bros. Discovery, I got to see projects through from start to finish, on products like Bleacher Report, NBA Digital, and March Madness Live. I like building apps and software that people use, and I thrive on user feedback.",
   summary2: "As a leader, I believe in keeping things simple. Over the years, I've learned plenty of hard lessons, and they've shaped how I work with others. I value transparency, remove obstacles for my team, and focus on creating an environment where people can do their best work.",
   summary3: "Outside of work, I enjoy making things with my hands. Whether I'm tinkering with hardware or woodworking. I'm happiest when I'm building something.",
 };
+
+export const stats = [
+  { value: 18, suffix: "+", label: "Years building production systems" },
+  { value: 8, suffix: "", label: "Platforms, one shared codebase" },
+  { value: 600, suffix: "+", label: "Cable providers on platforms shipped" },
+  { value: 4, suffix: "", label: "Concurrent video streams, one player" },
+];
+
+export const services = [
+  {
+    title: "Fractional Staff / Principal Engineering",
+    description:
+      "Architecture reviews, technical strategy, and system design for teams scaling past their first architecture.",
+  },
+  {
+    title: "AI Platform & Agentic Systems",
+    description:
+      "Multi-agent orchestration, agentic workflow design, and evaluation pipelines built for production, not demos.",
+  },
+  {
+    title: "Cross-Platform Product Architecture",
+    description:
+      "Single-codebase systems spanning mobile, TV, and web — shipped across eight platforms without duplicated logic.",
+  },
+  {
+    title: "Engineering Leadership & Team Building",
+    description:
+      "Standards, review practices, and mentoring that let teams move fast without breaking trust.",
+  },
+];
 
 export const pillars = [
   {
