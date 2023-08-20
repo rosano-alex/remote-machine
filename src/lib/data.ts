@@ -245,4 +245,9 @@ export const openSourceProjects = [
     description: "Type-safe finite state machine library for TypeScript.",
     href: "https://github.com/rosano-alex/typed-fsm",
   },
+  {
+    name: "nfc-rn",
+    description: "NFC reader/writer for Expo/React Native",
+    href: "https://github.com/rosano-alex/nfc-rn",
+  },
 ];
