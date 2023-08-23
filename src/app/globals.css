@@ -79,6 +79,10 @@ body::before {
   color: transparent;
 }
 
+.bigPic {
+    max-width: 90%;
+}
+
 .aurora {
   position: absolute;
   inset: -20%;

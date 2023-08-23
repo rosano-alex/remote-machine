@@ -25,11 +25,8 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
-              {profile.location}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs text-accent">
-              {profile.availability}
-            </span>
+
           </StaggerItem>
 
           <StaggerItem>
@@ -37,8 +34,9 @@ export function Hero() {
               <Image
                 src={nameImg}
                 alt={profile.name}
-                priority
-                className="h-auto w-[480px] sm:w-[580px] md:w-[660px]"
+                className="bigPic"
+
+
               />
             </h1>
           </StaggerItem>
