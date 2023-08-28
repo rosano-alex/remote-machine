@@ -61,11 +61,10 @@ export function Nav() {
             <a
               key={link.href}
               href={link.href}
-              className={`relative text-sm transition-colors ${
-                active === link.href
-                  ? "text-foreground"
-                  : "text-muted hover:text-foreground"
-              }`}
+              className={`relative text-sm transition-colors ${active === link.href
+                ? "text-foreground"
+                : "text-muted hover:text-foreground"
+                }`}
             >
               {link.label}
               {active === link.href && (
