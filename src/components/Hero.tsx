@@ -38,7 +38,7 @@ export function Hero() {
                 src={nameImg}
                 alt={profile.name}
                 priority
-                className="h-auto w-[280px] sm:w-[380px] md:w-[460px]"
+                className="h-auto w-[1180px] sm:w-[380px] md:w-[460px]"
               />
             </h1>
           </StaggerItem>
