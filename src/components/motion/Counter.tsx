@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, useInView } from "./../motion";
+import { animate, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
@@ -25,7 +25,7 @@ export function Counter({
     const controls = animate(0, to, {
       duration: reduceMotion ? 0 : duration,
       ease: [0.16, 1, 0.3, 1],
-      onUpdate: (latest) => setValue(Math.round(latest)),
+      onUpdate: (latest: number) => setValue(Math.round(latest)),
     });
     return () => controls.stop();
   }, [inView, to, duration, reduceMotion]);

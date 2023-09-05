@@ -19,26 +19,13 @@ export function Hero() {
 
       <div className="mx-auto flex max-w-5xl flex-col-reverse items-center gap-12 px-6 pb-20 pt-16 md:flex-row md:items-center md:justify-between md:pt-28">
         <StaggerGroup className="flex-1">
-          <StaggerItem className="inline-flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs text-muted">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
-                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-              </span>
-              {profile.location}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs text-accent">
-              {profile.availability}
-            </span>
-          </StaggerItem>
-
           <StaggerItem>
             <h1 className="mt-6">
               <Image
                 src={nameImg}
                 alt={profile.name}
                 priority
-                className="h-auto w-[1180px]"
+                className="h-auto w-[1280px]"
               />
             </h1>
           </StaggerItem>
@@ -95,7 +82,7 @@ export function Hero() {
           </StaggerItem>
         </StaggerGroup>
 
-        <Reveal delay={0.15} className="relative shrink-0">
+        <Reveal delay={1.3} className="relative shrink-0">
           <div className="absolute inset-0 -z-10 scale-110 rounded-full bg-accent/25 blur-3xl" />
           <Image
             src="/images/avatar.png"
@@ -108,7 +95,7 @@ export function Hero() {
         </Reveal>
       </div>
 
-      <Reveal delay={0.3} className="border-t border-border/80">
+      <Reveal delay={1.4} className="border-t border-border/80">
         <dl className="mx-auto grid max-w-5xl grid-cols-2 gap-6 px-6 py-8 sm:grid-cols-4">
           {stats.map((stat) => (
             <div key={stat.label}>

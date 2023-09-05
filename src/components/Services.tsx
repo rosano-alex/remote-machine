@@ -33,7 +33,7 @@ export function Services() {
           ))}
         </StaggerGroup>
 
-        <Reveal delay={0.1} className="mt-8">
+        <Reveal delay={0.7} className="mt-8">
           <a
             href={`mailto:${profile.email}`}
             className="inline-flex items-center gap-1.5 text-sm text-accent transition-colors hover:text-foreground"

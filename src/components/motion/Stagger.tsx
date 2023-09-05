@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "../motion";
+import { motion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 

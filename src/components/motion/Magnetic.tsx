@@ -1,8 +1,8 @@
 "use client";
 
-//import { motion, useSpring } from "franerframer-motion";
-import { type ReactNode, useRef } from "react";
-
+import { motion, useSpring } from "framer-motion";
+import { type MouseEvent, type ReactNode, useRef } from "react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 export function Magnetic({
   children,
@@ -14,6 +14,7 @@ export function Magnetic({
   strength?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduceMotion = usePrefersReducedMotion();
 
   const springConfig = { stiffness: 300, damping: 20, mass: 0.5 };
   const x = useSpring(0, springConfig);
@@ -28,7 +29,7 @@ export function Magnetic({
       ref={ref}
       className={className}
       style={{ x, y }}
-      onMouseMove={(event) => {
+      onMouseMove={(event: MouseEvent<HTMLDivElement>) => {
         const el = ref.current;
         if (!el) return;
         const bounds = el.getBoundingClientRect();
