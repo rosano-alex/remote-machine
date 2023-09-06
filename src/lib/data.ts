@@ -18,9 +18,9 @@ export const profile = {
 
 export const stats = [
   { value: 18, suffix: "+", label: "Years building production systems" },
-  { value: 8, suffix: "", label: "Platforms, one shared codebase" },
-  { value: 600, suffix: "+", label: "Cable providers on platforms shipped" },
-  { value: 4, suffix: "", label: "Concurrent video streams, one player" },
+  { value: 11, suffix: "", label: "Platforms, one shared codebase" },
+  { value: 600, suffix: "+", label: "Cable providers on platforms shipped" }
+
 ];
 
 export const services = [
