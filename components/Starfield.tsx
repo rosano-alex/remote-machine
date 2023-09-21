@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-const STAR_COUNT = 670;
-const UFO_COUNT = 3;
+const STAR_COUNT = 310;
+const UFO_COUNT = 2;
 const SATELLITE_COUNT = 1;
-const UFO_IMAGES = ["/sky/UFOO1.png", "/sky/ufo2.png"];
+const UFO_IMAGES = ["/sky/3.png", "/sky/2.png"];
 
 export default function Starfield() {
   const ref = useRef<HTMLDivElement>(null);
@@ -18,15 +18,14 @@ export default function Starfield() {
     for (let i = 0; i < STAR_COUNT; i++) {
       const star = document.createElement("span");
       star.className = "star";
-      const size = (Math.random() * 1.6 + 3.9).toFixed(2) + "px";
-      const dur = (Math.random() * 16 + 6).toFixed(3) + "s";
-      const delay = (Math.random() * -52).toFixed(2) + "s";
+      const size = (Math.random() * 2 + .9).toFixed(2) + "px";
+      const delay = (Math.random() * 52).toFixed(2) + "s";
       const minOp = (Math.random() * 0.05 + 0.02).toFixed(3);
       const maxOp = (Math.random() * 0.35 + 0.45).toFixed(2);
       star.style.setProperty("--x", (Math.random() * 100).toFixed(2) + "%");
       star.style.setProperty("--y", (Math.random() * 100).toFixed(2) + "%");
       star.style.setProperty("--size", size);
-      star.style.setProperty("--dur", dur);
+
       star.style.setProperty("--delay", delay);
       star.style.setProperty("--min-op", minOp);
       star.style.setProperty("--max-op", maxOp);
@@ -39,11 +38,13 @@ export default function Starfield() {
       ufo.alt = "";
       ufo.draggable = false;
       ufo.className = "ufo" + (Math.random() < 0.5 ? " ufo--rtl" : "");
-      ufo.style.setProperty("--y", (Math.random() * 45 + 6).toFixed(2) + "%");
-      ufo.style.setProperty("--size", (Math.random() * 30 + 46).toFixed(1) + "px");
+      ufo.style.setProperty("--y", (Math.random() * 35 + 6).toFixed(2) + "%");
+      ufo.style.setProperty("--size", (Math.random() * 15 + 46).toFixed(1) + "px");
       ufo.style.setProperty("--dur", (Math.random() * 14 + 22).toFixed(2) + "s");
       ufo.style.setProperty("--delay", (Math.random() * -90).toFixed(2) + "s");
+      ufo.style.setProperty("--zoom", (Math.random() * 44 - 9).toFixed(2) + "s");
       ufo.style.setProperty("--bob", (Math.random() * 24 + 14).toFixed(1) + "px");
+      ufo.style.setProperty("--zoom", (Math.random() * -24 + 14).toFixed(1) + "px");
       frag.appendChild(ufo);
     }
 
@@ -56,7 +57,7 @@ export default function Starfield() {
       sat.style.setProperty("--y", (Math.random() * 70 + 4).toFixed(2) + "%");
       sat.style.setProperty("--size", (Math.random() * 16 + 28).toFixed(1) + "px");
       sat.style.setProperty("--dur", (Math.random() * 40 + 55).toFixed(2) + "s");
-      sat.style.setProperty("--delay", (Math.random() * -100).toFixed(2) + "s");
+      sat.style.setProperty("--delay", (Math.random() * -190).toFixed(2) + "s");
       frag.appendChild(sat);
     }
 
