@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 const INTERVAL_MS = 17000;
 const DURATION_MS = 2000;
 
 export default function PeriodicBlur() {
-  const [blurred, setBlurred] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
@@ -14,11 +13,9 @@ export default function PeriodicBlur() {
 
     function startBlurCycle() {
       interval = setInterval(() => {
-        setBlurred(true);
-        document.body.classList.add("page-shake-active");
+        document.body.classList.add("page-blur-active", "page-shake-active");
         timeoutRef.current = setTimeout(() => {
-          setBlurred(false);
-          document.body.classList.remove("page-shake-active");
+          document.body.classList.remove("page-blur-active", "page-shake-active");
         }, DURATION_MS);
       }, INTERVAL_MS);
     }
@@ -33,9 +30,9 @@ export default function PeriodicBlur() {
       window.removeEventListener("intro:complete", startBlurCycle);
       clearInterval(interval);
       clearTimeout(timeoutRef.current);
-      document.body.classList.remove("page-shake-active");
+      document.body.classList.remove("page-blur-active", "page-shake-active");
     };
   }, []);
 
-  return <div className={`page-blur${blurred ? " active" : ""}`} aria-hidden="true" />;
+  return null;
 }

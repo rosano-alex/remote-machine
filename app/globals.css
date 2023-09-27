@@ -6,9 +6,9 @@
   --ink: #f3eee6;
   --ink-dim: #cdc4b6;
   --muted: #948a7c;
-  --accent: #d9702f;
+  --accent: hwb(19 7% 4%);
   --accent-ink: #12100d;
-  --line: #2e2a22;
+  --line: #fe6715;
   --line-strong: #3c372c;
   --star-opacity: 1;
   --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
@@ -24,7 +24,7 @@
     --ink: #1c1712;
     --ink-dim: #3a3227;
     --muted: #766a58;
-    --accent: #b3491a;
+    --accent: #ef6713;
     --accent-ink: #fffdf9;
     --line: #e2d9c5;
     --line-strong: #cfc3a8;
@@ -38,7 +38,7 @@
   --ink: #1c1712;
   --ink-dim: #3a3227;
   --muted: #766a58;
-  --accent: #b3491a;
+  --accent: #1a94b3;
   --accent-ink: #fffdf9;
   --line: #e2d9c5;
   --line-strong: #cfc3a8;
@@ -51,7 +51,7 @@
   --ink: #f3eee6;
   --ink-dim: #cdc4b6;
   --muted: #948a7c;
-  --accent: #d9702f;
+  --accent: hsl(18, 69%, 52%);
   --accent-ink: #12100d;
   --line: #2e2a22;
   --line-strong: #3c372c;
@@ -187,15 +187,15 @@ nav.links a:hover {
 }
 .btn {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  font-size: 0.68rem;
+  letter-spacing: 0.4em;
   text-decoration: none;
   color: var(--ink);
-  border: 1px solid var(--line-strong);
+  border: 3px solid var(--line-strong);
   padding: 0.55rem 1rem;
   display: inline-block;
   transition:
-    background 0.15s ease,
+    background 0.45s ease-in-out,
     color 0.15s ease,
     border-color 0.15s ease,
     transform 0.15s ease;
@@ -329,7 +329,7 @@ nav.links a:hover {
   position: absolute;
   top: -20%;
   right: -10%;
-  width: 60vw;
+  width: 80vw;
   height: 60vw;
   max-width: 900px;
   max-height: 900px;
@@ -839,6 +839,24 @@ footer {
     opacity: var(--max-op);
   }
 }
+/* ---------- landscape ---------- */
+.landscape {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  line-height: 0;
+}
+.landscape img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
 /* ---------- ufos & satellites ---------- */
 .ufo,
 .satellite {
@@ -850,7 +868,7 @@ footer {
   opacity: 0;
   pointer-events: none;
   user-select: none;
-  filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 0 6px rgba(223, 3, 3, 0.35));
 }
 .ufo {
   animation: ufo-fly-ltr var(--dur) ease-in-out var(--delay) infinite;
@@ -931,7 +949,7 @@ footer {
     opacity: 0.9;
   }
   100% {
-    transform: translate(112vw, 55vh) rotate(10deg);
+    transform: translate(122vw, 55vh) rotate(10deg);
     opacity: 0;
   }
 }
@@ -979,8 +997,7 @@ body.intro-lock {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("/images/me-start.webp");
-   /* background-image: url("/images/cowboy.png"); */
+   
   background-size: cover;
   background-position: center;
   opacity: .3;
@@ -1127,16 +1144,12 @@ body.page-shake-active {
     transform: translateY(1px);
   }
 }
-.page-blur {
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  pointer-events: none;
-  backdrop-filter: blur(0px);
-  transition: backdrop-filter 0.11s ease-in-out;
+main :is(p, h1, h2, h3, h4, h5, h6, li, blockquote) {
+  filter: blur(0px);
+  transition: filter 0.11s ease-in-out;
 }
-.page-blur.active {
-  backdrop-filter: blur(10px);
+body.page-blur-active main :is(p, h1, h2, h3, h4, h5, h6, li, blockquote) {
+  filter: blur(10px);
 }
 
 /* ---------- lightbox ---------- */
@@ -1153,7 +1166,8 @@ body.page-shake-active {
   padding: clamp(1rem, 4vw, 3rem);
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(6px);
-  animation: intro-fade-in 0.2s ease both;
+  border: 1px solid var(--line-strong);
+  animation: intro-fade-in 0.6s ease both;
 }
 .lightbox-inner {
   width: 100%;
@@ -1163,7 +1177,7 @@ body.page-shake-active {
   flex-direction: column;
   background: var(--bg-raised);
   border: 1px solid var(--line-strong);
-  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 4px 8px -20px #ffffff;
 }
 .lightbox-head {
   display: flex;
@@ -1171,8 +1185,10 @@ body.page-shake-active {
   gap: 1rem;
   padding: 0.9rem 1.1rem;
   border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
 }
 .lightbox-title {
+  border: 1px solid var(--line-strong);
   font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.95rem;
@@ -1180,12 +1196,14 @@ body.page-shake-active {
   flex: 1;
 }
 .lightbox-count {
+  border: 1px solid var(--line-strong);
   font-size: 0.75rem;
   color: var(--muted);
   white-space: nowrap;
 }
 .lightbox-close {
   border: 1px solid var(--line-strong);
+  border: 1px solid var(--muted);
   background: transparent;
   color: var(--ink);
   width: 2rem;
@@ -1202,11 +1220,12 @@ body.page-shake-active {
     color 0.15s ease;
 }
 .lightbox-close:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--muted);
+  border-color: var(--muted);
   color: var(--accent-ink);
 }
 .lightbox-stage {
+  border: 1px solid var(--line-strong);
   position: relative;
   display: flex;
   align-items: center;
@@ -1223,6 +1242,7 @@ body.page-shake-active {
   height: auto;
   object-fit: contain;
   border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
 }
 .lightbox-nav {
   position: absolute;
@@ -1238,15 +1258,15 @@ body.page-shake-active {
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  cursor: pointer;border: 1px solid var(--line-strong);
   transition:
     border-color 0.15s ease,
     background-color 0.15s ease,
     color 0.15s ease;
 }
 .lightbox-nav:hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--muted);
+  border-color: var(--muted);
   color: var(--accent-ink);
 }
 .lightbox-prev {
@@ -1285,7 +1305,7 @@ body.page-shake-active {
 }
 .lightbox-thumb.active {
   opacity: 1;
-  border-color: var(--accent);
+  border-color: var(--line-strong);
 }
 
 /* ---------- reveal ---------- */

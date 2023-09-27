@@ -1,4 +1,4 @@
-const PLATFORMS = "iOS · Android · Apple TV · Fire TV · Xbox · Samsung TV · LG TV · Web · Desktop ·";
+const PLATFORMS = "iOS · Android · Apple TV · Fire TV · Xbox · Samsung TV · LG TV · Web · Desktop, LoC ·";
 
 export default function Marquee() {
   return (

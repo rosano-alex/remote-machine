@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import Starfield from "@/components/Starfield";
+import Landscape from "@/components/Landscape";
 import RevealController from "@/components/RevealController";
 import IntroOverlay from "@/components/IntroOverlay";
 import PeriodicBlur from "@/components/PeriodicBlur";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body>
         <Starfield />
+        <Landscape />
         {children}
         <IntroOverlay />
         <RevealController />

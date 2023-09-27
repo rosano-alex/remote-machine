@@ -31,15 +31,8 @@ export default function About() {
             </p>
           </div>
         </div>
-        <div className="pillars">
-          {pillars.map((pillar) => (
-            <div className="pillar reveal" key={pillar.title}>
-              <p className="pillar-num">{pillar.num}</p>
-              <h3>{pillar.title}</h3>
-              <p>{pillar.description}</p>
-            </div>
-          ))}
-        </div>
+
+
       </div>
     </section>
   );

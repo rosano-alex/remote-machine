@@ -118,7 +118,7 @@ export default function NodeCanvas() {
         resize();
         initNodes();
         draw();
-      }, 150);
+      }, 350);
     };
     window.addEventListener("resize", onResize);
 

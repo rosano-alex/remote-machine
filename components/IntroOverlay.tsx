@@ -33,8 +33,8 @@ export default function IntroOverlay() {
       onKeyDown={
         phase === "splash"
           ? (e) => {
-              if (e.key === "Enter" || e.key === " ") setPhase("done");
-            }
+            if (e.key === "Enter" || e.key === " ") setPhase("done");
+          }
           : undefined
       }
       aria-label={phase === "splash" ? "Click to start" : undefined}
@@ -42,7 +42,7 @@ export default function IntroOverlay() {
       {phase === "loading" ? (
         <div className="intro-preloader" aria-hidden="true">
           <span className="intro-preloader-dot" />
-          <span className="intro-preloader-dot" />
+          <span className="intro-preloader-dot2" />
           <span className="intro-preloader-dot" />
         </div>
       ) : (
