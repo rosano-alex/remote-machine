@@ -16,8 +16,12 @@ export default function SiteHeader() {
     const onPlay = () => {
       setPlaying(true);
       setHintHidden(true);
+      window.dispatchEvent(new Event("audio:play"));
     };
-    const onPause = () => setPlaying(false);
+    const onPause = () => {
+      setPlaying(false);
+      window.dispatchEvent(new Event("audio:pause"));
+    };
     audio.addEventListener("play", onPlay);
     audio.addEventListener("pause", onPause);
 

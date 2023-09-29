@@ -249,7 +249,7 @@ nav.links a:hover {
   opacity: 0;
 }
 .audio-btn {
-  width: 2.15rem;
+  width: 4.3rem;
   height: 2.15rem;
   flex: none;
   border: 1px solid var(--line-strong);
@@ -817,7 +817,7 @@ footer {
   overflow: hidden;
   pointer-events: none;
   opacity: var(--star-opacity);
-  transition: opacity 0.4s ease;
+  transition: opacity 0.4s ease-out;
 }
 .star {
   position: absolute;
@@ -831,7 +831,7 @@ footer {
 }
 @keyframes twinkle {
   0%,
-  78%,
+  58%,
   100% {
     opacity: var(--min-op);
   }
@@ -988,7 +988,7 @@ body.intro-lock {
   align-items: center;
   justify-content: center;
   background: var(--bg);
-  animation: intro-fade-in 0.4s ease both;
+  animation: intro-fade-in 0.7s ease both;
 }
 .intro-overlay-splash {
   cursor: pointer;
