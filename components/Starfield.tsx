@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const STAR_COUNT = 333;
+const STAR_COUNT = 363;
 const UFO_COUNT = 4;
 const SATELLITE_COUNT = 2;
 const UFO_IMAGES = ["/sky/2.webp", "/sky/1.png", "/sky/3.png"];
@@ -18,14 +18,13 @@ export default function Starfield() {
     for (let i = 0; i < STAR_COUNT; i++) {
       const star = document.createElement("span");
       star.className = "star";
-      const size = (Math.random() * 2 + .7).toFixed(1.4) + "px";
+      const size = (Math.random() * 2 + .8).toFixed(1.4) + "px";
       const delay = (Math.random() * 52).toFixed(1.6) + "s";
       const minOp = (Math.random() * 0.05 + 0.02).toFixed(3);
       const maxOp = (Math.random() * 0.35 + 0.45).toFixed(2);
       star.style.setProperty("--x", (Math.random() * 100).toFixed(2) + "%");
       star.style.setProperty("--y", (Math.random() * 100).toFixed(2) + "%");
       star.style.setProperty("--size", size);
-
       star.style.setProperty("--delay", delay);
       star.style.setProperty("--min-op", minOp);
       star.style.setProperty("--max-op", maxOp);

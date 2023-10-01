@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-const INTERVAL_MS = 17000;
-const DURATION_MS = 2000;
+const INTERVAL_MS = 27000;
+const DURATION_MS = 1300;
 
 export default function PeriodicBlur() {
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);

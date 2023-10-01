@@ -1001,7 +1001,7 @@ body.intro-lock {
   background-size: cover;
   background-position: center;
   opacity: .3;
-  animation: intro-bg-fade-in 1.2s ease-in forwards;
+  animation: intro-bg-fade-in 1.7s ease-in forwards;
 }
 .intro-overlay-splash::before {
   content: "";
