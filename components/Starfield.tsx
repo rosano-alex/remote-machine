@@ -42,7 +42,7 @@ export default function Starfield() {
 
       ufo.style.setProperty("--y", (Math.random() * 35 + 6).toFixed(2.2) + "%");
       ufo.style.setProperty("--size", (Math.random() * 15 + 42).toFixed(1) + "px");
-      ufo.style.setProperty("--dur", (Math.random() * 14 + 32).toFixed(2) + "s");
+      ufo.style.setProperty("--dur", (Math.random() * 7 + 16).toFixed(2) + "s");
       ufo.style.setProperty("--delay", (Math.random() * -90).toFixed(2) + "s");
       ufo.style.setProperty("--zoom", (Math.random() * 44 - 9).toFixed(2) + "s");
       ufo.style.setProperty("--bob", (Math.random() * 24 + 14).toFixed(1) + "px");

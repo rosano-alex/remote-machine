@@ -6,7 +6,7 @@ export default function Experience() {
       <div className="wrap">
         <div className="section-head reveal">
           <p className="eyebrow">Experience</p>
-          <h2>Where it happened.</h2>
+          <h2>Other Projects</h2>
         </div>
         <div className="timeline">
           {timeline.map((item) => (
