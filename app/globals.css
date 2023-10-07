@@ -833,7 +833,7 @@ footer {
 .starfield {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 60;
   overflow: hidden;
   pointer-events: none;
   opacity: var(--star-opacity);
@@ -1063,8 +1063,8 @@ body.intro-lock {
 .intro-splash-text {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 4.55rem;
-  letter-spacing: 0.14em;
+  font-size: 10rem;
+  letter-spacing: 2.14em;
   text-transform: uppercase;
   color: var(--ink);
   animation: intro-splash-pulse 1.8s ease-in-out infinite;

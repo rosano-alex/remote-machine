@@ -1,6 +1,6 @@
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
+import Marquee from "@/components/x";
 import About from "@/components/About";
 import Work from "@/components/Work";
 import Experience from "@/components/Experience";

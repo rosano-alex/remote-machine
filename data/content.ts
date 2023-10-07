@@ -71,7 +71,7 @@ export const pillars: Pillar[] = [
     description:
       "Shared ownership, cross-functional collaboration, and collective accountability, every time, not just when it's convenient.",
   },
-];
+]; 
 
 export type TimelineRole = {
   title: string;

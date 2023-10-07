@@ -6,7 +6,7 @@ export default function Skills() {
       <div className="wrap">
         <div className="section-head reveal">
           <p className="eyebrow">Toolkit</p>
-          <h2>The stack, end to end.</h2>
+          <h2>Tech</h2>
         </div>
         <div className="skill-groups">
           {skillGroups.map((group) => (

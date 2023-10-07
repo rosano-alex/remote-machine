@@ -26,7 +26,7 @@ export default function SiteHeader() {
     audio.addEventListener("pause", onPause);
 
     function startOnIntroComplete() {
-      audio?.play().catch(() => {});
+      audio?.play().catch(() => { });
     }
     window.addEventListener("intro:complete", startOnIntroComplete, { once: true });
 
@@ -40,16 +40,14 @@ export default function SiteHeader() {
   function toggleAudio() {
     const audio = audioRef.current;
     if (!audio) return;
-    if (audio.paused) audio.play().catch(() => {});
+    if (audio.paused) audio.play().catch(() => { });
     else audio.pause();
   }
 
   return (
     <header className="site">
       <div className="wrap bar reveal reveal-down">
-        <a href="#top" className="mark">
-          ALEX<strong>·</strong>ROSANO
-        </a>
+
         <nav className="links">
           <a href="#about">About</a>
           <a href="#work">Work</a>

@@ -46,7 +46,7 @@ export default function IntroOverlay() {
           <span className="intro-preloader-dot" />
         </div>
       ) : (
-        <p className="intro-splash-text">Click to start</p>
+        <p className="`intro-splash-text`">Click to start</p>
       )}
     </div>
   );
