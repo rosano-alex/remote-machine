@@ -20,6 +20,10 @@ export default function TiltCard({
   const current = useRef({ rx: 0, ry: 0, tz: 0 });
 
   useEffect(() => {
+    // Touch devices never fire mousemove, so the loop would spin forever for
+    // no visual change. Skip it and leave the card untransformed.
+    if (window.matchMedia("(hover: none)").matches) return;
+
     let raf = requestAnimationFrame(tick);
 
     function tick() {

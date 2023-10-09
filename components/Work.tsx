@@ -16,7 +16,7 @@ export default function Work() {
       <div className="wrap">
         <div className="section-head reveal">
           <p className="eyebrow">Selected work</p>
-          <h2>Spotlight in Focus</h2>
+          <h2>Spotlight</h2>
         </div>
         <div className="work-grid">
           {workItems.map((item, i) => (

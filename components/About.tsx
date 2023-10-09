@@ -22,7 +22,7 @@ export default function About() {
             className="section-head-standalone reveal"
             style={{ fontSize: "clamp(1.9rem,4vw,2.75rem)", lineHeight: 1.1, marginBottom: "1.25rem" }}
           >
-            Darwin apporoved evolution
+            Evolution
           </h2>
           <p className="lede reveal">
             <strong>Software architect</strong> who has spent almost two decades building the systems underneath
@@ -45,12 +45,7 @@ export default function About() {
         </div>
 
         <div className="about-media-stack reveal">
-          <div className="about-media">
-            <video src="/grau.mp4" autoPlay loop muted playsInline />
-          </div>
-          <div className="about-media about-media-delayed">
-            <video ref={secondVideoRef} src="/grau.mp4" loop muted playsInline />
-          </div>
+
         </div>
       </div>
     </section>

@@ -4,8 +4,6 @@ import localFont from "next/font/local";
 import Starfield from "@/components/Starfield";
 import Landscape from "@/components/Landscape";
 import RevealController from "@/components/RevealController";
-import IntroOverlay from "@/components/IntroOverlay";
-import PeriodicBlur from "@/components/PeriodicBlur";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -55,9 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Starfield />
         <Landscape />
         {children}
-        <IntroOverlay />
         <RevealController />
-        <PeriodicBlur />
       </body>
     </html>
   );

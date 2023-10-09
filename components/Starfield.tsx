@@ -5,7 +5,7 @@ import { useEffect, useRef } from "react";
 const STAR_COUNT = 363;
 const UFO_COUNT = 4;
 const SATELLITE_COUNT = 2;
-const UFO_IMAGES = ["/sky/2.webp", "/sky/1.png", "/sky/3.png"];
+const UFO_IMAGES = ["/sky/2.webp", "/sky/1.png", "/sky/3.webp"];
 
 export default function Starfield() {
   const ref = useRef<HTMLDivElement>(null);

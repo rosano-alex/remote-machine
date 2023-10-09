@@ -37,14 +37,9 @@ export default function RevealController() {
       }
     }
 
-    if (document.body.classList.contains("intro-lock")) {
-      window.addEventListener("intro:complete", startReveal, { once: true });
-    } else {
-      startReveal();
-    }
+    startReveal();
 
     return () => {
-      window.removeEventListener("intro:complete", startReveal);
       io?.disconnect();
     };
   }, []);

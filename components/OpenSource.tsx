@@ -6,7 +6,7 @@ export default function OpenSource() {
       <div className="wrap">
         <div className="section-head reveal">
           <p className="eyebrow">Open source</p>
-          <h2>Small tools, released.</h2>
+          <h2>Open-Source</h2>
         </div>
         <div className="oss-grid">
           {ossProjects.map((project) => (
