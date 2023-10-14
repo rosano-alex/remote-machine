@@ -22,10 +22,10 @@ export default function Hero() {
           <a href={`mailto:${site.email}`} className="btn btn-solid">
             {site.email}
           </a>
-          <a href={site.github} className="btn" target="_blank" rel="noopener">
+          <a href={site.github} className="btn btn-solid" target="_blank" rel="noopener">
             GitHub
           </a>
-          <a href="#work" className="btn">
+          <a href="#work" className="btn btn-solid">
             See the work ↓
           </a>
         </div>

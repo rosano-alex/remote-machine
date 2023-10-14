@@ -187,11 +187,12 @@ nav.links a:hover {
 }
 .btn {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.4em;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
   text-decoration: none;
   color: var(--ink);
-  border: 3px solid var(--line-strong);
+  border: 1px solid var(--line-strong);
   padding: 0.55rem 1rem;
   display: inline-block;
   transition:
@@ -203,7 +204,7 @@ nav.links a:hover {
 }
 .btn:hover {
   background: var(--accent);
-  border-color: var(--accent);
+  border-color: white;
   color: var(--accent-ink);
   transform: translateY(-2px);
 }
@@ -725,7 +726,7 @@ section.no-border {
   gap: 1.5rem;
 }
 .contact-inner h2 {
-  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-size: clamp(2rem, 4vw, 3.4rem);
   max-width: 26ch;
 }
 footer {
