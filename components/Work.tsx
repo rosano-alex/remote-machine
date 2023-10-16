@@ -1,16 +1,7 @@
-"use client";
-
-import { useState } from "react";
 import { workItems } from "@/data/content";
 import TiltCard from "@/components/TiltCard";
-import Lightbox from "@/components/Lightbox";
 
 export default function Work() {
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [imageIndex, setImageIndex] = useState(0);
-
-  const active = activeIndex !== null ? workItems[activeIndex] : null;
-
   return (
     <section id="work">
       <div className="wrap">
@@ -19,15 +10,12 @@ export default function Work() {
           <h2>Spotlight</h2>
         </div>
         <div className="work-grid">
-          {workItems.map((item, i) => (
-            <TiltCard
-              className="card reveal"
-              key={item.title}
-              onClick={() => {
-                setActiveIndex(i);
-                setImageIndex(0);
-              }}
-            >
+          {workItems.map((item) => (
+            <TiltCard className="card reveal" key={item.title}>
+              <div className="card-media">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.image} alt={`${item.title} logo`} loading="lazy" />
+              </div>
               <div className="card-top">
                 <span className="card-tag">{item.tag}</span>
                 <span className="card-period">{item.period}</span>
@@ -45,15 +33,6 @@ export default function Work() {
           ))}
         </div>
       </div>
-      {active && (
-        <Lightbox
-          title={active.title}
-          images={active.images}
-          index={imageIndex}
-          onClose={() => setActiveIndex(null)}
-          onNavigate={setImageIndex}
-        />
-      )}
     </section>
   );
 }

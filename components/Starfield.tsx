@@ -2,10 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-const STAR_COUNT = 363;
-const UFO_COUNT = 4;
+const STAR_COUNT = 323;
+const UFO_COUNT = 2;
 const SATELLITE_COUNT = 2;
-const UFO_IMAGES = ["/sky/2.webp", "/sky/1.png", "/sky/3.webp"];
+const UFO_IMAGES = ["/sky/ufo-1.webp", "/sky/ufo-2.webp", "/sky/ufo-3.webp"];
 
 export default function Starfield() {
   const ref = useRef<HTMLDivElement>(null);
@@ -31,22 +31,26 @@ export default function Starfield() {
       frag.appendChild(star);
     }
 
+    // Alternate sides rather than flipping a coin each time, so one always
+    // comes in from the left and one from the right.
+    const flip = Math.random() < 0.5 ? 0 : 1;
+
     for (let i = 0; i < UFO_COUNT; i++) {
       const ufo = document.createElement("img");
       ufo.src = UFO_IMAGES[Math.floor(Math.random() * UFO_IMAGES.length)];
       ufo.alt = "";
       ufo.draggable = false;
-      ufo.className = "ufo" + (Math.random() < 0.5 ? " ufo--rtl" : "");
+      ufo.className = "ufo" + (i % 2 === flip ? " ufo--rtl" : "");
 
-      ufo.style.setProperty("--x", (Math.random() * 5 + 63).toFixed(2));
-
-      ufo.style.setProperty("--y", (Math.random() * 35 + 6).toFixed(2.2) + "%");
+      // Where it comes to rest, in vw from the edge it entered from.
+      ufo.style.setProperty("--x", (Math.random() * 34 + 38).toFixed(2));
+      ufo.style.setProperty("--y", (Math.random() * 35 + 6).toFixed(2) + "%");
+      // Cruising size; --zoom-in multiplies it for the fly-in and the exit.
       ufo.style.setProperty("--size", (Math.random() * 15 + 42).toFixed(1) + "px");
-      ufo.style.setProperty("--dur", (Math.random() * 7 + 16).toFixed(2) + "s");
+      ufo.style.setProperty("--zoom-in", (Math.random() * 1.98 + 4.36).toFixed(2));
+      ufo.style.setProperty("--dur", (Math.random() * 4 + 11).toFixed(2) + "s");
       ufo.style.setProperty("--delay", (Math.random() * -90).toFixed(2) + "s");
-      ufo.style.setProperty("--zoom", (Math.random() * 44 - 9).toFixed(2) + "s");
       ufo.style.setProperty("--bob", (Math.random() * 24 + 14).toFixed(1) + "px");
-      ufo.style.setProperty("--zoom", (Math.random() * -24 + 14).toFixed(1) + "px");
       frag.appendChild(ufo);
     }
 

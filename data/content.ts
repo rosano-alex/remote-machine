@@ -4,28 +4,10 @@ export type WorkItem = {
   title: string;
   description: string;
   stack: string[];
-  images: string[];
+  image: string;
 };
 
 export const workItems: WorkItem[] = [
-  {
-    tag: "Agentic AI · Multi-Agent Systems",
-    period: "2025",
-    title: "Agentic Crypto Trading Platform",
-    description:
-      "An autonomous multi-agent trading system with hard separation between strategy, validation, execution, and governance. Independent agents share no state, so behavior stays deterministic, and a dedicated risk agent can block an unsafe trade before it ever reaches execution.",
-    stack: ["Python", "TypeScript", "LangChain", "Pandas", "Redis", "Kafka", "Docker"],
-    images: ["/projects/crypto/1.png", "/projects/crypto/2.png", "/projects/crypto/3.png"],
-  },
-  {
-    tag: "Healthcare · Mobile",
-    period: "2025 – 2026",
-    title: "ClinLog · College of Nursing, UTC",
-    description:
-      "A React Native app for clinical documentation and simulation debrief, integrating directly with Gaumard manikin hardware. Built a synced replay system mapping every timestamped student action back to the simulation, plus a Drupal hub where staff review performance.",
-    stack: ["React Native", "Expo", "TypeScript", "C#", "AWS", "Drupal"],
-    images: ["/projects/clinlog/1.png", "/projects/clinlog/2.png"],
-  },
   {
     tag: "Large-Scale Web · Platform",
     period: "WBD",
@@ -33,7 +15,7 @@ export const workItems: WorkItem[] = [
     description:
       "Set the architectural vision for a platform serving millions of users and requests per second. Led the Android app, built the shared OAuth service used across every client, shipped two GraphQL subgraphs for scores and user management, and rebuilt the Postgres layer for reliability.",
     stack: ["GraphQL", "Apollo", "Node", "React", "PostgreSQL", "AWS"],
-    images: ["/projects/br/1.png"],
+    image: "/logo/BleacherReport.png",
   },
   {
     tag: "TV · Cross-Platform",
@@ -42,7 +24,43 @@ export const workItems: WorkItem[] = [
     description:
       "Architected one system spanning eight platforms (iOS, Android, Apple TV, Fire TV, Xbox, Samsung TV, LG TV, and desktop), and mentored the engineers who kept it that way, shaping decisions built to hold up years later.",
     stack: ["React Native", "GraphQL", "Apollo", "TypeScript", "Node"],
-    images: ["/projects/tnt/1.png"],
+    image: "/logo/EsdtadioTNTSports.png",
+  },
+  {
+    tag: "Streaming · Web Platform",
+    period: "WBD",
+    title: "NBA Digital · League Pass",
+    description:
+      "Drove platform-wide Next.js SSR adoption, cutting page load time by 35% and lifting organic search traffic by 43%. Built the multi-view League Pass player that runs four concurrent streams for 2M+ subscribers, with analytics wired in from the start rather than bolted on later.",
+    stack: ["Next.js", "React", "TypeScript", "Node", "Express", "AWS"],
+    image: "/logo/NbaLeaguePasss.png",
+  },
+  {
+    tag: "Connected TV · Cross-Platform",
+    period: "WBD",
+    title: "March Madness Live",
+    description:
+      "Led the cross-platform React Native build that brought March Madness Live to Xbox, Fire TV, and Android TV, reaching 4M+ additional viewers. Two pieces of it outlived the tournament: a reactive state library on Apollo Client picked up by six teams, and a cross-device TV remote layer that ended duplicate input handling for seven more.",
+    stack: ["React Native", "React", "TypeScript", "Apollo", "GraphQL", "C++"],
+    image: "/logo/MarchMadnessLive.png",
+  },
+  {
+    tag: "Agentic AI · Multi-Agent Systems",
+    period: "2025",
+    title: "Agentic Crypto Trading Platform",
+    description:
+      "An autonomous multi-agent trading system with hard separation between strategy, validation, execution, and governance. Independent agents share no state, so behavior stays deterministic, and a dedicated risk agent can block an unsafe trade before it ever reaches execution.",
+    stack: ["Python", "TypeScript", "LangChain", "Pandas", "Redis", "Kafka", "Docker"],
+    image: "/logo/CryptoTrader.png",
+  },
+  {
+    tag: "Healthcare · Mobile",
+    period: "2025 – 2026",
+    title: "ClinLog · College of Nursing, UTC",
+    description:
+      "A React Native app for clinical documentation and simulation debrief, integrating directly with Gaumard manikin hardware. Built a synced replay system mapping every timestamped student action back to the simulation, plus a Drupal hub where staff review performance.",
+    stack: ["React Native", "Expo", "TypeScript", "C#", "AWS", "Drupal"],
+    image: "/logo/ClinLog.png",
   },
 ];
 
