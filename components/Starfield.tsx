@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 const STAR_COUNT = 323;
-const UFO_COUNT = 2;
+const UFO_COUNT = 1; // one per side — the alternation below needs a pair
 const SATELLITE_COUNT = 2;
 const UFO_IMAGES = ["/sky/ufo-1.webp", "/sky/ufo-2.webp", "/sky/ufo-3.webp"];
 
@@ -31,8 +31,8 @@ export default function Starfield() {
       frag.appendChild(star);
     }
 
-    // Alternate sides rather than flipping a coin each time, so one always
-    // comes in from the left and one from the right.
+    // Alternate sides from a random starting side, so any two UFOs on screen
+    // enter from opposite edges.
     const flip = Math.random() < 0.5 ? 0 : 1;
 
     for (let i = 0; i < UFO_COUNT; i++) {
@@ -42,9 +42,14 @@ export default function Starfield() {
       ufo.draggable = false;
       ufo.className = "ufo" + (i % 2 === flip ? " ufo--rtl" : "");
 
-      // Where it comes to rest, in vw from the edge it entered from.
-      ufo.style.setProperty("--x", (Math.random() * 34 + 38).toFixed(2));
-      ufo.style.setProperty("--y", (Math.random() * 35 + 6).toFixed(2) + "%");
+      // Where it comes to rest, in vw from the edge it entered from. The craft
+      // is anchored 14vw outside that edge, so 62 lands it on screen centre
+      // from either direction; the spread is just enough to look unplanned.
+      ufo.style.setProperty("--x", (Math.random() * 10 + 57).toFixed(2));
+      // Both now rest at centre, so stack them in separate horizontal bands
+      // instead of letting two craft hover in the same spot.
+      const band = 35 / UFO_COUNT;
+      ufo.style.setProperty("--y", (6 + i * band + Math.random() * band).toFixed(2) + "%");
       // Cruising size; --zoom-in multiplies it for the fly-in and the exit.
       ufo.style.setProperty("--size", (Math.random() * 15 + 42).toFixed(1) + "px");
       ufo.style.setProperty("--zoom-in", (Math.random() * 1.98 + 4.36).toFixed(2));

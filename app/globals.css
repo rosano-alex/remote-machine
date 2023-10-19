@@ -396,10 +396,15 @@ section.no-border {
 .about-media-stack:empty {
   display: none;
 }
+/* nothing in the media column: hand its track back to the prose rather than
+   leaving the text boxed into 1.1fr of a row it now has to itself */
+.about-grid:has(> .about-media-stack:empty) {
+  grid-template-columns: 1fr;
+}
 .lede {
   font-size: clamp(1.1rem, 2.2vw, 1.4rem);
   color: var(--ink-dim);
-  max-width: 38rem;
+  max-width: 54rem;
 }
 .lede strong {
   color: var(--ink);
@@ -430,7 +435,7 @@ section.no-border {
 }
 .about-body {
   color: var(--ink-dim);
-  max-width: 38rem;
+  max-width: 54rem;
   margin-top: 1.5rem;
 }
 
@@ -785,7 +790,9 @@ footer {
 .starfield {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  /* Decoration: sits behind all page content, above the body background.
+     Must be negative — a fixed z-index:0 layer still paints over in-flow text. */
+  z-index: -1;
   overflow: hidden;
   pointer-events: none;
   opacity: var(--star-opacity);
@@ -1176,10 +1183,9 @@ footer {
     letter-spacing: -0.03em;
   }
 
-  /* the sky is decoration — behind a full-width text column, not on top of it.
-     Keyed off --star-opacity so light mode still hides it entirely. */
+  /* Dimmer behind a full-width text column. Keyed off --star-opacity so light
+     mode still hides it entirely; the layering itself is set on the base rule. */
   .starfield {
-    z-index: 0;
     opacity: calc(var(--star-opacity) * 0.65);
   }
   .satellite {

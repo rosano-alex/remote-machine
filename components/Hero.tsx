@@ -14,9 +14,9 @@ export default function Hero() {
           Rosano
         </h1>
         <p className="tagline reveal">
-          I design and build <strong>distributed systems</strong>, <strong>agentic AI platforms</strong>, and
-          products that ship to every screen, from GraphQL subgraphs serving millions of requests a second to
-          autonomous trading agents that know when <em>not</em> to trade.
+          I design and ship <strong>React Native</strong> products across
+          mobile, web, and connected TV, pairing strong mobile architecture
+          with <strong>distributed systems</strong> and agentic AI platforms.
         </p>
         <div className="hero-cta reveal">
           <a href={`mailto:${site.email}`} className="btn btn-solid">
