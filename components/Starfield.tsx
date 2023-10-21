@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const STAR_COUNT = 323;
+const STAR_COUNT = 340;
 const UFO_COUNT = 1; // one per side — the alternation below needs a pair
 const SATELLITE_COUNT = 2;
 const UFO_IMAGES = ["/sky/ufo-1.webp", "/sky/ufo-2.webp", "/sky/ufo-3.webp"];
@@ -49,13 +49,14 @@ export default function Starfield() {
       // Both now rest at centre, so stack them in separate horizontal bands
       // instead of letting two craft hover in the same spot.
       const band = 35 / UFO_COUNT;
-      ufo.style.setProperty("--y", (6 + i * band + Math.random() * band).toFixed(2) + "%");
+      const randa = Math.floor(Math.random() * (68 - 15 + 1)) + 14 * Math.random();
+      ufo.style.setProperty("--y", (randa + i * band + Math.random() * band).toFixed(2) + "%");
       // Cruising size; --zoom-in multiplies it for the fly-in and the exit.
       ufo.style.setProperty("--size", (Math.random() * 15 + 42).toFixed(1) + "px");
-      ufo.style.setProperty("--zoom-in", (Math.random() * 1.98 + 4.36).toFixed(2));
-      ufo.style.setProperty("--dur", (Math.random() * 4 + 11).toFixed(2) + "s");
-      ufo.style.setProperty("--delay", (Math.random() * -90).toFixed(2) + "s");
-      ufo.style.setProperty("--bob", (Math.random() * 24 + 14).toFixed(1) + "px");
+      ufo.style.setProperty("--zoom-in", (Math.random() * 2.98 + 4.36).toFixed(2));
+      ufo.style.setProperty("--dur", (Math.random() * 3 + 11).toFixed(2) + "s");
+      ufo.style.setProperty("--delay", (Math.random() * -70).toFixed(2) + "s");
+      ufo.style.setProperty("--bob", (Math.random() * 24 + 4).toFixed(1) + "px");
       frag.appendChild(ufo);
     }
 

@@ -10,7 +10,7 @@
   --accent-ink: #12100d;
   --line: #fe6715;
   --line-strong: #3c372c;
-  --star-opacity: 1;
+  --star-opacity: .8;
   --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
   --font-body: var(--font-plex-sans), -apple-system, "Segoe UI", sans-serif;
   --font-mono: var(--font-plex-mono), "SFMono-Regular", Menlo, Consolas, monospace;
@@ -847,7 +847,7 @@ footer {
   opacity: 0;
   pointer-events: none;
   user-select: none;
-  z-index: 9999;
+  z-index: 565;
 }
 .satellite {
   filter: drop-shadow(0 0 6px rgba(223, 3, 3, 0.35));
@@ -857,7 +857,7 @@ footer {
   /* Stacked shadows bloom: each layer blurs the previous layer's halo too. */
   filter: drop-shadow(0 0 1.5px rgb(var(--glow) / 0.95)) drop-shadow(0 0 6px rgb(var(--glow) / 0.7))
     drop-shadow(0 0 15px rgb(var(--glow) / 0.45));
-  animation: ufo-fly-ltr var(--dur) ease-in-out var(--delay) infinite;
+  animation: ufo-fly-ltr var(--dur) ease-out var(--delay) infinite;
 }
 .ufo--rtl {
   left: auto;
@@ -869,7 +869,7 @@ footer {
   0% {
     transform: translate(0, 0) scale(var(--zoom-in));
     opacity: 0;
-    animation-timing-function: cubic-bezier(0.05, 0.7, 0.2, 1);
+    animation-timing-function: cubic-bezier(0.09, 0.6, 0.3, 1);
   }
   5% {
     opacity: 1;
@@ -883,10 +883,10 @@ footer {
   22% {
     transform: translate(calc(var(--x) * 1vw), 0) scale(1);
   }
-  33% {
+  30% {
     transform: translate(calc(var(--x) * 1vw), calc(var(--bob) * -1)) scale(1);
   }
-  45% {
+  40% {
     transform: translate(calc(var(--x) * 1vw), var(--bob)) scale(1);
   }
   57% {
@@ -1187,9 +1187,6 @@ footer {
      mode still hides it entirely; the layering itself is set on the base rule. */
   .starfield {
     opacity: calc(var(--star-opacity) * 0.65);
-  }
-  .satellite {
-    z-index: 0;
   }
 
   /* tap targets */
