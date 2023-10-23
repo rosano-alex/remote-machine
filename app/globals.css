@@ -837,7 +837,22 @@ footer {
 }
 
 /* ---------- ufos & satellites ---------- */
-.ufo,
+
+/* The craft ride in their own fixed layer, not inside .starfield. The starfield
+   is z-index:-1 (it has to be, or it paints over in-flow text), which traps
+   everything inside it behind the page. Hoisting only the UFOs out lets them
+   fly over the header, the lightbox and everything else. Opacity is still keyed
+   off --star-opacity so light mode hides them exactly as before. */
+.ufo-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--star-opacity);
+  transition: opacity 0.4s ease-out;
+}
+
 .satellite {
   position: absolute;
   top: var(--y);
@@ -848,107 +863,321 @@ footer {
   pointer-events: none;
   user-select: none;
   z-index: 565;
-}
-.satellite {
   filter: drop-shadow(0 0 6px rgba(223, 3, 3, 0.35));
 }
+
+/* --dir is +1 for craft entering from the left, -1 from the right. Every
+   pattern below multiplies its x offsets by it, so one keyframe set serves
+   both directions instead of needing a mirrored twin. */
 .ufo {
   --glow: 223 3 3;
+  --dir: 1;
+  --tilt: 6deg;
+  --zoom-near: 1.4;
+  position: absolute;
+  top: var(--y);
+  /* 50% - dir*64vw parks it ~14vw outside the edge it enters from. */
+  left: calc(50% - var(--dir) * 64vw);
+  width: var(--size);
+  height: auto;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
   /* Stacked shadows bloom: each layer blurs the previous layer's halo too. */
   filter: drop-shadow(0 0 1.5px rgb(var(--glow) / 0.95)) drop-shadow(0 0 6px rgb(var(--glow) / 0.7))
     drop-shadow(0 0 15px rgb(var(--glow) / 0.45));
-  animation: ufo-fly-ltr var(--dur) ease-out var(--delay) infinite;
+  animation-duration: var(--dur);
+  /* One pass per run. Starfield.tsx re-rolls the pattern, direction, size and
+     position between passes and waits a random beat before the next one, so no
+     two flights are alike and the craft never fall into a visible rhythm. */
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+  will-change: transform, opacity;
 }
-.ufo--rtl {
-  left: auto;
-  right: -14%;
-  animation-name: ufo-fly-rtl;
+
+.ufo--p1 {
+  animation-name: ufo-p1;
+  animation-timing-function: ease-out;
 }
-@keyframes ufo-fly-ltr {
-  /* 1. streak in from off-screen, held at the blown-up entry scale */
+.ufo--p2 {
+  animation-name: ufo-p2;
+  animation-timing-function: linear;
+}
+.ufo--p3 {
+  animation-name: ufo-p3;
+  animation-timing-function: ease-in-out;
+}
+.ufo--p4 {
+  animation-name: ufo-p4;
+  animation-timing-function: linear;
+}
+.ufo--p5 {
+  animation-name: ufo-p5;
+  animation-timing-function: ease-in-out;
+}
+
+/* Scale is doing as much work as travel in these patterns. --zoom-in is the
+   blown-up "right in your face" scale; --zoom-near is the softer lean-in used
+   mid-flight; both are re-rolled per pass in Starfield.tsx. */
+
+/* ---- pattern 1 — hover & bolt ------------------------------------------
+   Streaks in enormous, collapses to cruising size, bobs, leans in close for a
+   look, then winds back and bolts out the far side, shrinking to nothing. */
+@keyframes ufo-p1 {
   0% {
     transform: translate(0, 0) scale(var(--zoom-in));
     opacity: 0;
     animation-timing-function: cubic-bezier(0.09, 0.6, 0.3, 1);
   }
-  5% {
+  4% {
     opacity: 1;
   }
   9% {
-    transform: translate(calc(var(--x) * 1vw), 0) scale(var(--zoom-in));
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), 0) scale(var(--zoom-in));
     opacity: 1;
     animation-timing-function: cubic-bezier(0.3, 0, 0.25, 1);
   }
-  /* 2. zoom down to cruising size and hang there, bobbing */
-  22% {
-    transform: translate(calc(var(--x) * 1vw), 0) scale(1);
+  /* collapse to cruising size, overshooting small before it settles */
+  20% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), 0) scale(0.72);
+    animation-timing-function: cubic-bezier(0.34, 1.4, 0.5, 1);
   }
-  30% {
-    transform: translate(calc(var(--x) * 1vw), calc(var(--bob) * -1)) scale(1);
+  26% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), calc(var(--bob) * -0.6)) scale(1)
+      rotate(calc(var(--tilt) * -1));
   }
-  40% {
-    transform: translate(calc(var(--x) * 1vw), var(--bob)) scale(1);
+  /* the look-in: drifts toward the viewer, then eases back out */
+  38% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), var(--bob)) scale(var(--zoom-near))
+      rotate(var(--tilt));
+    animation-timing-function: ease-in-out;
   }
-  57% {
-    transform: translate(calc(var(--x) * 1vw), calc(var(--bob) * -0.4)) scale(1);
+  50% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), calc(var(--bob) * -0.8)) scale(0.9)
+      rotate(calc(var(--tilt) * -0.6));
+  }
+  58% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), calc(var(--bob) * -0.2)) scale(1);
     opacity: 1;
   }
-  /* 3. wind back, then zip off past the far edge */
+  /* wind back — and up in scale, like it's rearing — then gone */
   65% {
-    transform: translate(calc(var(--x) * 1vw - 5vw), 0) scale(0.95);
+    transform: translate(calc((var(--x) - 6) * var(--dir) * 1vw), 0) scale(calc(var(--zoom-near) * 1.15));
     opacity: 1;
     animation-timing-function: cubic-bezier(0.75, 0, 1, 0.5);
   }
-  78% {
-    transform: translate(150vw, calc(var(--bob) * -0.5)) scale(0.8);
+  76% {
+    transform: translate(calc(var(--dir) * 150vw), calc(var(--bob) * -0.5)) scale(0.35);
     opacity: 0;
   }
   100% {
-    transform: translate(150vw, calc(var(--bob) * -0.5)) scale(0.8);
+    transform: translate(calc(var(--dir) * 150vw), calc(var(--bob) * -0.5)) scale(0.35);
     opacity: 0;
   }
 }
-@keyframes ufo-fly-rtl {
-  /* 1. streak in from off-screen, held at the blown-up entry scale */
+
+/* ---- pattern 2 — zigzag scout ------------------------------------------
+   Never stops. Every jink is also a depth change: it slams past close on one
+   dart and falls far away on the next, so the craft pumps in and out of the
+   screen the whole way across. */
+@keyframes ufo-p2 {
   0% {
     transform: translate(0, 0) scale(var(--zoom-in));
     opacity: 0;
-    animation-timing-function: cubic-bezier(0.05, 0.7, 0.2, 1);
+    animation-timing-function: cubic-bezier(0.15, 0.75, 0.35, 1);
   }
-  5% {
+  4% {
     opacity: 1;
   }
-  9% {
-    transform: translate(calc(var(--x) * -1vw), 0) scale(var(--zoom-in));
+  /* blows past the near edge, then drops right back */
+  11% {
+    transform: translate(calc(var(--dir) * 14vw), calc(var(--bob) * -1.2))
+      scale(calc(var(--zoom-in) * 0.7)) rotate(calc(var(--tilt) * -1.2));
     opacity: 1;
-    animation-timing-function: cubic-bezier(0.3, 0, 0.25, 1);
+    animation-timing-function: cubic-bezier(0.85, 0, 0.15, 1);
   }
-  /* 2. zoom down to cruising size and hang there, bobbing */
   22% {
-    transform: translate(calc(var(--x) * -1vw), 0) scale(1);
+    transform: translate(calc(var(--dir) * 30vw), calc(var(--bob) * 2.4)) scale(0.55)
+      rotate(calc(var(--tilt) * 1.6));
+    animation-timing-function: cubic-bezier(0.8, 0, 0.15, 1);
   }
-  33% {
-    transform: translate(calc(var(--x) * -1vw), calc(var(--bob) * -1)) scale(1);
+  /* and back at you */
+  34% {
+    transform: translate(calc(var(--dir) * 44vw), calc(var(--bob) * -2)) scale(var(--zoom-near))
+      rotate(calc(var(--tilt) * -1.5));
+    animation-timing-function: cubic-bezier(0.85, 0, 0.15, 1);
   }
-  45% {
-    transform: translate(calc(var(--x) * -1vw), var(--bob)) scale(1);
+  46% {
+    transform: translate(calc(var(--dir) * 60vw), calc(var(--bob) * 1.8)) scale(0.6)
+      rotate(calc(var(--tilt) * 1.2));
+    animation-timing-function: cubic-bezier(0.9, 0, 0.1, 1);
   }
-  57% {
-    transform: translate(calc(var(--x) * -1vw), calc(var(--bob) * -0.4)) scale(1);
+  58% {
+    transform: translate(calc(var(--dir) * 74vw), calc(var(--bob) * -1.4))
+      scale(calc(var(--zoom-near) * 0.85)) rotate(calc(var(--tilt) * -1));
+    animation-timing-function: cubic-bezier(0.9, 0, 0.1, 1);
+  }
+  68% {
+    transform: translate(calc(var(--dir) * 88vw), calc(var(--bob) * 0.5)) scale(0.7)
+      rotate(calc(var(--tilt) * 0.6));
     opacity: 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6);
   }
-  /* 3. wind back, then zip off past the far edge */
-  65% {
-    transform: translate(calc(var(--x) * -1vw + 5vw), 0) scale(0.95);
-    opacity: 1;
-    animation-timing-function: cubic-bezier(0.75, 0, 1, 0.5);
-  }
-  78% {
-    transform: translate(-150vw, calc(var(--bob) * -0.5)) scale(0.8);
+  80% {
+    transform: translate(calc(var(--dir) * 150vw), 0) scale(0.3);
     opacity: 0;
   }
   100% {
-    transform: translate(-150vw, calc(var(--bob) * -0.5)) scale(0.8);
+    transform: translate(calc(var(--dir) * 150vw), 0) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ---- pattern 3 — drop & dart -------------------------------------------
+   Level entry, dead stop, plummets, then rushes the viewer before snapping
+   away to a dot on a steep climb out. */
+@keyframes ufo-p3 {
+  0% {
+    transform: translate(0, 0) scale(var(--zoom-in));
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.05, 0.85, 0.2, 1);
+  }
+  4% {
+    opacity: 1;
+  }
+  11% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), 0) scale(var(--zoom-in));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.2, 0, 0.9, 0.2);
+  }
+  20% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), 0) scale(0.9);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.85, 0.3);
+  }
+  /* the drop — and it grows on the way down, falling toward the viewer */
+  33% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), 34vh) scale(var(--zoom-near));
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  40% {
+    transform: translate(calc((var(--x) + 2) * var(--dir) * 1vw), 30vh)
+      scale(calc(var(--zoom-near) * 0.82)) rotate(calc(var(--tilt) * -1));
+  }
+  52% {
+    transform: translate(calc((var(--x) - 2) * var(--dir) * 1vw), calc(30vh + var(--bob)))
+      scale(calc(var(--zoom-near) * 0.95)) rotate(var(--tilt));
+  }
+  /* rears up at you, hangs a beat, then snaps away to nothing */
+  63% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), 28vh)
+      scale(calc(var(--zoom-near) * 1.45));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.85, 0, 1, 0.4);
+  }
+  78% {
+    transform: translate(calc(var(--dir) * 150vw), -40vh) scale(0.22);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(calc(var(--dir) * 150vw), -40vh) scale(0.22);
+    opacity: 0;
+  }
+}
+
+/* ---- pattern 4 — arc pass ----------------------------------------------
+   A close fly-by. Comes in as a distant speck, swells to --zoom-in as it
+   passes nearest the viewer, then falls away to a speck again. No stop. */
+@keyframes ufo-p4 {
+  0% {
+    transform: translate(0, 22vh) scale(0.22) rotate(calc(var(--tilt) * -1.5));
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  24% {
+    transform: translate(calc(var(--dir) * 32vw), 2vh) scale(calc(var(--zoom-in) * 0.32))
+      rotate(calc(var(--tilt) * -1));
+  }
+  38% {
+    transform: translate(calc(var(--dir) * 52vw), -8vh) scale(calc(var(--zoom-in) * 0.72))
+      rotate(calc(var(--tilt) * -0.35));
+    animation-timing-function: ease-in-out;
+  }
+  /* nearest approach */
+  50% {
+    transform: translate(calc(var(--dir) * 70vw), -11vh) scale(var(--zoom-in)) rotate(0deg);
+    animation-timing-function: ease-in-out;
+  }
+  62% {
+    transform: translate(calc(var(--dir) * 88vw), -7vh) scale(calc(var(--zoom-in) * 0.6))
+      rotate(calc(var(--tilt) * 0.6));
+    opacity: 1;
+  }
+  74% {
+    transform: translate(calc(var(--dir) * 106vw), 2vh) scale(calc(var(--zoom-in) * 0.28))
+      rotate(calc(var(--tilt) * 1.1));
+    opacity: 1;
+  }
+  86% {
+    transform: translate(calc(var(--dir) * 128vw), 12vh) scale(0.18) rotate(calc(var(--tilt) * 1.4));
+    opacity: 0;
+  }
+  100% {
+    transform: translate(calc(var(--dir) * 150vw), 20vh) scale(0.15) rotate(calc(var(--tilt) * 1.4));
+    opacity: 0;
+  }
+}
+
+/* ---- pattern 5 — peek & retreat ----------------------------------------
+   Streaks in huge, shrinks right down to a shy little speck and wobbles
+   there, then looms straight at the viewer before bolting back out the edge
+   it came in by. The widest scale range of the five. */
+@keyframes ufo-p5 {
+  0% {
+    transform: translate(0, 0) scale(var(--zoom-in));
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  6% {
+    opacity: 1;
+  }
+  14% {
+    transform: translate(calc((var(--x) - 8) * var(--dir) * 1vw), 0)
+      scale(calc(var(--zoom-in) * 0.6));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* shrinks away to a timid speck */
+  28% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), calc(var(--bob) * -0.5)) scale(0.42);
+    animation-timing-function: ease-in-out;
+  }
+  38% {
+    transform: translate(calc((var(--x) + 3) * var(--dir) * 1vw), var(--bob)) scale(0.5)
+      rotate(var(--tilt));
+  }
+  50% {
+    transform: translate(calc((var(--x) - 3) * var(--dir) * 1vw), calc(var(--bob) * -1.6))
+      scale(0.44) rotate(calc(var(--tilt) * -1));
+  }
+  58% {
+    transform: translate(calc(var(--x) * var(--dir) * 1vw), calc(var(--bob) * 0.4)) scale(0.5);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  /* looms — straight at the viewer — then flinches and runs */
+  70% {
+    transform: translate(calc((var(--x) + 5) * var(--dir) * 1vw), calc(var(--bob) * -0.8))
+      scale(var(--zoom-near));
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.75, 0, 1, 0.4);
+  }
+  84% {
+    transform: translate(calc(var(--dir) * -40vw), calc(var(--bob) * -2)) scale(0.2);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(calc(var(--dir) * -40vw), calc(var(--bob) * -2)) scale(0.2);
     opacity: 0;
   }
 }
