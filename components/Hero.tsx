@@ -14,8 +14,8 @@ export default function Hero() {
           Rosano
         </h1>
         <p className="tagline reveal">
-          I design and ship <strong>React Native</strong> products across
-          mobile, web, and connected TV, pairing strong mobile architecture
+          I design and ship <strong>software</strong> products across
+          mobile, web, and connected TV, pairing strong architecture
           with <strong>distributed systems</strong> and agentic AI platforms.
         </p>
         <div className="hero-cta reveal">
