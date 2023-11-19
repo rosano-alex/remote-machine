@@ -14,7 +14,7 @@ export default function Hero() {
           Rosano
         </h1>
         <p className="tagline reveal">
-          I design and ship products across
+          I design and ship technology products across
           mobile, web, and connected TV, pairing strong architecture
           with <strong>distributed systems</strong> and agentic AI platforms.
         </p>
