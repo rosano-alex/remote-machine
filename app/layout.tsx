@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Archivo, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import Starfield from "@/components/Starfield";
@@ -33,10 +34,23 @@ const nameFont = localFont({
   display: "swap",
 });
 
+// Cloudflare Web Analytics. The token is domain-locked and ships in the HTML,
+// so it is not a secret. Only loaded in production to keep dev out of the data.
+const cfBeaconToken = "17c0609a2ab449aa8b19d07c22ba30ae";
+const showBeacon = process.env.NODE_ENV === "production";
+
 export const metadata: Metadata = {
   title: "Alex Rosano",
   description:
     "Alex Rosano: Principal Architect building distributed systems, agentic AI platforms, and cross-platform products.",
+  openGraph: {
+    title: "ALEX ROSANO",
+    description:
+      "Alex Rosano — Building distributed systems, agentic AI platforms, and cross-platform products.",
+    url: "https://alexrosano.dev",
+    images: ["https://alexrosano.dev/images/prev.png"],
+    type: "website",
+  },
   robots: {
     index: false,
     follow: false,
@@ -54,6 +68,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Landscape />
         {children}
         <RevealController />
+        {showBeacon && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            strategy="afterInteractive"
+            data-cf-beacon={JSON.stringify({ token: cfBeaconToken, spa: true })}
+          />
+        )}
       </body>
     </html>
   );
