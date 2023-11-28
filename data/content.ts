@@ -56,11 +56,11 @@ export const workItems: WorkItem[] = [
   {
     tag: "Healthcare · Mobile",
     period: "2025 – 2026",
-    title: "ClinLog · College of Nursing, UTC",
+    title: "Greensheet · Agentic system for lawn service teams",
     description:
-      "A React Native app for clinical documentation and simulation debrief, integrating directly with Gaumard manikin hardware. Built a synced replay system mapping every timestamped student action back to the simulation, plus a Drupal hub where staff review performance.",
-    stack: ["React Native", "Expo", "TypeScript", "C#", "AWS", "Drupal"],
-    image: "/logo/ClinLog.png",
+      "Homeowner texts an address, agent measures the lot from aerial imagery and sends the crew owner a priced, ready-to-approve quote.",
+    stack: ["Lambda, Step Functions, S3, SQS, Postgres"],
+    image: "/logo/Greensheet.png",
   },
 ];
 
@@ -89,7 +89,7 @@ export const pillars: Pillar[] = [
     description:
       "Shared ownership, cross-functional collaboration, and collective accountability, every time, not just when it's convenient.",
   },
-]; 
+];
 
 export type TimelineRole = {
   title: string;
