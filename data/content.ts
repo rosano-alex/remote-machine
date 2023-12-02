@@ -106,8 +106,8 @@ export type TimelineItem = {
 
 export const timeline: TimelineItem[] = [
   {
-    date: "JAN 2025 – MAY 2026",
-    title: "College of Nursing, University of Tennessee at Chattanooga",
+    date: "APRIL 2026 – August 2026",
+    title: "Greensheet - Agentic estimation engine for lawn and landscaping teams, currently used by two landscaping companies in Atlant",
     roleSub: "Contract / Consultant",
   },
   {
