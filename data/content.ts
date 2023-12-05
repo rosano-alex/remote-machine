@@ -54,7 +54,7 @@ export const workItems: WorkItem[] = [
     image: "/logo/CryptoTrader.png",
   },
   {
-    tag: "Healthcare · Mobile",
+    tag: "Agentic · AI",
     period: "2025 – 2026",
     title: "Greensheet · Agentic system for lawn service teams",
     description:
