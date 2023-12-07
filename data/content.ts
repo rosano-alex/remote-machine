@@ -46,7 +46,7 @@ export const workItems: WorkItem[] = [
   },
   {
     tag: "Agentic AI · Multi-Agent Systems",
-    period: "2025",
+    period: "2025 - 2026",
     title: "Agentic Crypto Trading Platform",
     description:
       "An autonomous multi-agent trading system with hard separation between strategy, validation, execution, and governance. Independent agents share no state, so behavior stays deterministic, and a dedicated risk agent can block an unsafe trade before it ever reaches execution.",
@@ -55,7 +55,7 @@ export const workItems: WorkItem[] = [
   },
   {
     tag: "Agentic · AI",
-    period: "2025 – 2026",
+    period: "2026",
     title: "Greensheet · Agentic system for lawn service teams",
     description:
       "Homeowner texts an address, agent measures the lot from aerial imagery and sends the crew owner a priced, ready-to-approve quote.",
