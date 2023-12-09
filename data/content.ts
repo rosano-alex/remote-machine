@@ -107,8 +107,8 @@ export type TimelineItem = {
 export const timeline: TimelineItem[] = [
   {
     date: "APRIL 2026 – August 2026",
-    title: "Greensheet - Agentic estimation engine for lawn and landscaping teams, currently used by two landscaping companies in Atlant",
-    roleSub: "Contract / Consultant",
+    title: "Greensheet",
+    roleSub: "Agentic estimation engine for lawn and landscaping teams, currently used by two landscaping companies in Atlant",
   },
   {
     date: "MAY 2025 – DEC 2025",
