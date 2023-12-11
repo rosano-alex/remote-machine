@@ -53,15 +53,6 @@ export const workItems: WorkItem[] = [
     stack: ["Python", "TypeScript", "LangChain", "Pandas", "Redis", "Kafka", "Docker"],
     image: "/logo/CryptoTrader.png",
   },
-  {
-    tag: "Agentic · AI",
-    period: "2026",
-    title: "Greensheet · Agentic system for lawn service teams",
-    description:
-      "Homeowner texts an address, agent measures the lot from aerial imagery and sends the crew owner a priced, ready-to-approve quote.",
-    stack: ["Lambda, Step Functions, S3, SQS, Postgres"],
-    image: "/logo/Greensheet.png",
-  },
 ];
 
 export type Pillar = {
@@ -105,13 +96,9 @@ export type TimelineItem = {
 };
 
 export const timeline: TimelineItem[] = [
+
   {
-    date: "APRIL 2026 – August 2026",
-    title: "Greensheet",
-    roleSub: "Agentic estimation engine for lawn and landscaping teams, currently used by two landscaping companies in Atlant",
-  },
-  {
-    date: "MAY 2025 – DEC 2025",
+    date: "MAY 2025 – AUG 2026",
     title: "Agentic Crypto Trading Platform",
     roleSub: "Independent software initiative",
   },
