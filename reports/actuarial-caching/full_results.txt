@@ -1,0 +1,25 @@
+
+keys=3000 req/s=100.0 origin cap=25 req/s  outage 120-160 min  horizon 6 h
+
+phase     policy      correct%  wrong%  error%  origin/s  peak/s  wasted%
+-------------------------------------------------------------------------
+steady    ttl_30m        85.89   14.11    0.00      8.81      23     52.4
+steady    ttl_180m       85.89   14.11    0.00      8.81      23     52.4
+steady    actuarial      91.62    7.17    1.21      7.47      19     61.6
+steady    oracle         93.53    5.28    1.19      7.47      19     53.6
+
+outage    ttl_30m        24.89   39.24   35.88      7.78      79      0.0
+outage    ttl_180m       34.94   65.06    0.00      7.78      79      0.0
+outage    actuarial      47.89   41.45   10.67      0.97       5      0.0
+outage    oracle         48.00   24.90   27.10      0.97       6      0.0
+
+recovery  ttl_30m        40.82   13.13   46.05      7.88      73     28.6
+recovery  ttl_180m       52.37   47.63    0.00      7.94      74     27.4
+recovery  actuarial      90.30    7.24    2.46      7.36      19     54.3
+recovery  oracle         91.53    5.43    3.04      7.36      19     52.0
+
+late      ttl_30m        42.55   23.71   33.74      7.30      76     25.0
+late      ttl_180m       54.89   37.30    7.82      7.12      70     25.4
+late      actuarial      92.39    6.54    1.07      7.49      19     54.3
+late      oracle         93.12    5.71    1.17      7.49      19     51.8
+

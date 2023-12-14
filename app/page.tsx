@@ -14,7 +14,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="top">
-        <Marquee />
+          {/* <Marquee />  */}
         <Hero />
         <About />
         <Work />

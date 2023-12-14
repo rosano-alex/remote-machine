@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "npx open-cli http://localhost:3000 && next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint ."
+    "start": "next start && node SCRIPTS/runl.js"
+    
   },
   "dependencies": {
     "next": "^15.4.0",
