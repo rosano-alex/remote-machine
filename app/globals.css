@@ -288,6 +288,7 @@ h1.name {
   text-transform: uppercase;
   letter-spacing: 6px;
   margin-top: -0.475em;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.35);
 }
 .name-accent-letter {
   color: var(--accent);
@@ -1443,4 +1444,18 @@ footer {
     flex-direction: column;
     gap: 0.15rem;
   }
+}
+
+/* ---------- /frontier ---------- */
+.frontier-inner {
+  min-height: calc(100vh - 12rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.frontier-title {
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  word-spacing: 0.08em;
 }
