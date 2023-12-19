@@ -6,9 +6,9 @@
   --ink: #f3eee6;
   --ink-dim: #cdc4b6;
   --muted: #948a7c;
-  --accent: hwb(19 7% 4%);
+  --accent: #22b1c8;
   --accent-ink: #12100d;
-  --line: #fe6715;
+  --line: #1a94b3;
   --line-strong: #3c372c;
   --star-opacity: .8;
   --font-display: var(--font-archivo), "Arial Narrow", sans-serif;
@@ -24,7 +24,7 @@
     --ink: #1c1712;
     --ink-dim: #3a3227;
     --muted: #766a58;
-    --accent: #ef6713;
+    --accent: #1a94b3;
     --accent-ink: #fffdf9;
     --line: #e2d9c5;
     --line-strong: #cfc3a8;
@@ -51,7 +51,7 @@
   --ink: #f3eee6;
   --ink-dim: #cdc4b6;
   --muted: #948a7c;
-  --accent: hsl(18, 69%, 52%);
+  --accent: #22b1c8;
   --accent-ink: #12100d;
   --line: #2e2a22;
   --line-strong: #3c372c;
@@ -171,19 +171,21 @@ nav.links {
 }
 nav.links a {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.04em;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   text-decoration: none;
-  color: var(--ink-dim);
+  color: var(--ink);
   padding: 0.3rem 0;
-  border-bottom: 1px solid transparent;
+  border-bottom: 2px solid transparent;
   transition:
     color 0.15s ease,
     border-color 0.15s ease;
 }
 nav.links a:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 .btn {
   font-family: var(--font-mono);
@@ -235,6 +237,8 @@ nav.links a:hover {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
+  /* The base section rule adds ~4-6.5rem on top; the hero sits tight under the nav. */
+  padding-top: 0;
 }
 .hero canvas {
   position: absolute;
@@ -246,7 +250,7 @@ nav.links a:hover {
 }
 .hero-inner {
   position: relative;
-  padding-block: clamp(4rem, 10vw, 7.5rem) clamp(3rem, 6vw, 4.5rem);
+  padding-block: clamp(1rem, 2vw, 1.5rem) clamp(3rem, 6vw, 4.5rem);
 }
 .hero-glow {
   position: absolute;
@@ -287,7 +291,7 @@ h1.name {
   line-height: 0.92;
   text-transform: uppercase;
   letter-spacing: 6px;
-  margin-top: -0.475em;
+  margin-top: 0;
   text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.35);
 }
 .name-accent-letter {

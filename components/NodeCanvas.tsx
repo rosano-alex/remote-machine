@@ -37,7 +37,7 @@ export default function NodeCanvas() {
     let resizeTimer: ReturnType<typeof setTimeout>;
 
     const accent =
-      getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#d9702f";
+      getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#22b1c8";
     const rgb = hexToRgb(accent);
 
     function resize() {

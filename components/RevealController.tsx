@@ -1,8 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 export default function RevealController() {
+  // Re-run on every route change: this lives in the root layout, so it is
+  // mounted once, and a client-side navigation (e.g. /frontier -> /) renders
+  // new .reveal elements that the original observer never saw.
+  const pathname = usePathname();
+
   useEffect(() => {
     let io: IntersectionObserver | undefined;
 
@@ -42,7 +48,7 @@ export default function RevealController() {
     return () => {
       io?.disconnect();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }
