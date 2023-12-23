@@ -1,10 +1,11 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
 
+// Static export: `yarn build` emits a plain static site into ./prod_build,
+// which the deploy workflow uploads as-is. No server features at runtime.
 const nextConfig: NextConfig = {
-  // Hide the Next.js Dev Tools badge (the circled "N" that sits bottom-left in
-  // `next dev`). It is injected by the framework and never ships in a
-  // production build; this switches it off in development too.
-  devIndicators: false,
-};
+  output: 'export',
+  distDir: 'prod_build',
+  images: { unoptimized: true },
+}
 
-export default nextConfig;
+export default nextConfig
