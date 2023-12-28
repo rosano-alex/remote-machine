@@ -4,3 +4,13 @@ out
 next-env.d.ts
 *.tsbuildinfo
 .DS_Store
+
+# build output (Netlify builds this on deploy)
+prod_build
+
+# stray nested clone of this repo
+/portfolio/
+
+# yarn + netlify local state
+.yarn/install-state.gz
+.netlify

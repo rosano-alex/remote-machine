@@ -1,0 +1,8 @@
+# Netlify builds and publishes the site on every push to main
+# (and builds a deploy preview for every pull request).
+[build]
+  command = "yarn build"
+  publish = "prod_build"
+
+[build.environment]
+  NODE_VERSION = "20"
